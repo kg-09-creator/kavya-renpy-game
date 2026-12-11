@@ -23,11 +23,11 @@ label start:
 
     label wake: 
         scene bg room with dissolve
-        show eileen sleepy 
+        show eileen1_confused
 
         e "Wha..? Wh-Where am I...?"
 
-    show eileen turn right
+    show eileen1_confused
     
     e "Huh...?"
     # This shows a character sprite. A placeholder is used, but you can
@@ -38,7 +38,7 @@ label start:
     e "Where am I? I've never seen this place before..."
 
     show bg bedroom door open
-    show lorelai morning 
+    show lorelai_smile
     l "Eileen! You're finally awake!"
 
     show eileen concerned 
