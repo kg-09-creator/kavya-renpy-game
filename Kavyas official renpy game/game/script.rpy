@@ -35,7 +35,7 @@ label start:
     # This shows a character sprite. A placeholder is used, but you can
     # replace it by adding a file named "eileen happy.png" to the images
     # directory.
-    show room view
+    scene unknown bedroom
 
     e "Where am I? I've never seen this place before..."
 
@@ -144,6 +144,7 @@ label start:
     label event:
         show eileen1_unsure at right:
                 zoom 0.3
+        hide lorelai_smile1
         show joelle_smile at left:
             zoom 0.3
         j "Today's the day Great Aunt Bellona's will is to be read. We have to host the memorial banquet tonight at her mansion - and we need to leave in an hour to oversee the preparations."
@@ -182,6 +183,7 @@ label start:
             jump computer
     
     label drawers:
+        scene office 
         show eileen1_unsure at right:
             zoom 0.3
         e "Old letters, papers, nothing that relates to me...or Eileen. Wait... didn't Joelle mention a drivers' license? Let me see if I can find that..."
@@ -191,9 +193,13 @@ label start:
         jump joelle_return
 
     label joelle_return:
+        show joelle_smile at left:
+            zoom 0.3
         j "Eileen? I'm back! We were halfway to the mansion when I realized I forgot my phone! Can you believe it?"
         e "Joelle! Hi-"
-        show eileen1_shocked: 
+        show eileen1_shocked at right: 
+            zoom 0.3
+        show joelle_smile at left:
             zoom 0.3
         j "What are you doing in here...? I thought you'd be resting because of your headache."
         hide eileen1_shocked
@@ -204,6 +210,7 @@ label start:
         jump banquet
 
     label computer:
+        scene office
         e "Let me try to search up the meaning of this tattoo. Maybe it means something..."
         e "Huh. It's... connected to the FBI?? Am I - or Eileen - a spy or something?"
         jump joelle_return
@@ -234,14 +241,14 @@ label start:
         show eileen1_unsure at right:
             zoom 0.3
         e "Uhhh... I guess I just didn't pay as much attention earlier! It really has been the same since then..."
-        hide lorelai_smile
+        hide lorelai_smile1
         show halloway_smile at left:
             zoom 0.3
         m "Eileen, Joelle, and Lorelai, welcome."
-        show lorelai_smile at left:
+        show lorelai_smile1 at left:
             zoom 0.3
         l "Mrs. Halloway! It's good to see you."
-        hide lorelai_smile
+        hide lorelai_smile1
         show eileen1_unsure at right:
             zoom 0.3
         m "It's good to see you too, my dears. I'm glad you're here, Roland just arrived a few minutes ago, and he keeps glancing around unsettlingly... Anyway, I need your help. Joelle, please check in with the caterers to make sure they'll be here on time. Lorelai, please check on the guest list with Mr. Primrose. And Eileen, please come with me."
@@ -249,18 +256,20 @@ label start:
         scene staircase 
         show eileen1_unsure at right:
             zoom 0.3
-        show lorelai_smile at left:
+        show halloway_smile at left:
             zoom 0.3
         m "So, Eileen, how have you been lately?"
         e "Good, Mrs..."
-        show Halloway glance
-        show halloway_unsure at left:
+        show halloway_frown at left:
             zoom 0.3
         m "It's Mrs. Halloway. It's not like you to forget my name, dear, after I raised you all these years. Is everything alright?"
         e "Yes, everything's fine, ma'am..."
         m "Okay, just making sure. To prepare for tonight's banquet, I thought we'd decorate the place with flowers in memory of Lady Bellona. Since you were her favorite niece, I thought you could tell me what her favorite flowers were."
         e "Right, um... she really loved daffodils...?"
         m "Daffodils...that's intriguing. Oh, I see Lorelai over by the flowers."
+        hide eileen1_unsure
+        show lorelai_smile1 at right:
+            zoom 0.3
         l "Hi guys! Mr. Primrose mentioned you wanted to decorate the place with Great Aunt Bellona's favorite flowers, so I asked the florist for four dozen sunflowers."
         m "Sunflowers...Eileen mentioned she was fond of daffodils."
         l "That's odd... she never liked daffodils because they end up killing other plants if they're placed together. She favored sunflowers because of their ability to brighten up a room."
@@ -274,7 +283,7 @@ label start:
     label study:
         show eileen1_unsure at right:
             zoom 0.3
-        show halloway_unsure at left:
+        show halloway_frown at left:
             zoom 0.3
         e "I'll come with you to the study."
         m "Very well then. Let's go."
@@ -293,7 +302,7 @@ label start:
        
     menu: 
         "Tell her who you really are and that you're here for the fortune.":
-            jump tell
+            jump tellM
         "Run before everyone else finds out.":
             jump run
         "Try to convince her that you really are Eileen.":
@@ -311,7 +320,7 @@ label start:
     label convince:
         show eileen1_unsure at right:
             zoom 0.3
-        show halloway_unsure at left:
+        show halloway_frown at left:
             zoom 0.3
         e "I- what do you mean, Mrs. Halloway? I am Eileen! Who else could I be?"
         m "I don't know, dear, but you definitely don't seem like Eileen to me."
@@ -324,6 +333,7 @@ label start:
     label reading:
         show halloway_smile at left:
             zoom 0.3
+        scene study 
         m "We'll now be commencing the will reading of Lady Bellona Callaghan now that everyone has arrived."
         m "First off, her porcelain collection from the 1300s... Ms. Callaghan leaves those to her housekeeper, Aurora Halloway."
         m "Her antique furniture and portraits, to Lorelai Callaghan. Her countryside manor, to Joelle Callaghan."
@@ -379,7 +389,7 @@ label start:
     label tellM:
         show eileen1_unsure at right:
             zoom 0.3
-        show halloway_unsure at left:
+        show halloway_frown at left:
             zoom 0.3
         e "I'm...Evelyn Kensington. I have no idea how or why everyone thinks I'm Eileen and why I was brought here, but...I agreed to come because I thought...maybe Eileen would inherit part of the fortune from Bellona."
         m "Ah. That explains it. Well, Evelyn, I'm glad you told me the truth, but, obviously, you cannot receive the fortune Bellona would have wanted Eileen to inherit. I must ask, though, that you continue to act as Eileen for the remainder of the banquet so that...people like Roland- don't seek to usurp all that's left of her possessions."
@@ -393,6 +403,7 @@ label start:
             zoom 0.3
         show roland at left:
             zoom 0.3
+        scene great hall
         e "Um, welcome to the banquet, everyone."
         r "Is that you, Eileen?"
         e "Oh, uh... yup, it's me!"
