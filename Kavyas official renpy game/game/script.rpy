@@ -82,7 +82,7 @@ label start:
         show eileen1_unsure at right:
             zoom 0.3
 
-        show lorelai_smile1 at right:
+        show lorelai_smile1 at left:
             zoom 0.3
 
         l "Why? Are you feeling okay?"
@@ -104,7 +104,7 @@ label start:
 
         hide eileen1_unsure
         show eileen1_shocked at right:
-        zoom 0.3
+            zoom 0.3
         e "No... wait what? I've never seen this before in my life-"
         l "Well... I'm sure you have, it couldn't have shown up out of nowhere... it's probably just early-morning sleepiness making you forget. Now come downstairs!"
         
@@ -128,6 +128,7 @@ label start:
             scene bg downstairs with dissolve
             show eileen1_unsure at right:
                 zoom 0.3
+            hide lorelai_smile1
             show joelle_smile at left:
                 zoom 0.3
 
@@ -143,13 +144,13 @@ label start:
     label event:
         show eileen1_unsure at right:
                 zoom 0.3
-            show joelle_smile at left:
-                zoom 0.3
-            j "Today's the day Great Aunt Bellona's will is to be read. We have to host the memorial banquet tonight at her mansion - and we need to leave in an hour to oversee the preparations."
-            e "Right... Great Aunt Bellona. And the banquet today - how could I forget?"
-            j "Yup. The big day where we see who she left her fortune to."
-            e "Right... wait, fortune?"
-            j "Yeah... Great Aunt Bellona's mansions, money, and her cars... since she was everyone's favorite aunt, there's a lot of sentiment around her possessions. Anyway, we have to leave now if we want to get to her mansion on time. You coming?"
+        show joelle_smile at left:
+            zoom 0.3
+        j "Today's the day Great Aunt Bellona's will is to be read. We have to host the memorial banquet tonight at her mansion - and we need to leave in an hour to oversee the preparations."
+        e "Right... Great Aunt Bellona. And the banquet today - how could I forget?"
+        j "Yup. The big day where we see who she left her fortune to."
+        e "Right... wait, fortune?"
+        j "Yeah... Great Aunt Bellona's mansions, money, and her cars... since she was everyone's favorite aunt, there's a lot of sentiment around her possessions. Anyway, we have to leave now if we want to get to her mansion on time. You coming?"
           
     menu: 
         "Go to the banquet and see what's up with her fortune.":
@@ -169,7 +170,7 @@ label start:
         j "Okay... we'll let everyone know why you weren't able to come. We'll check in with you later. Rest well."
         hide joelle_smile
         show eileen1_unsure:
-            zoom 0.3;
+            zoom 0.3
         e "now that they're gone, i'll try to look around and see if i can find any clues as to how i got here and why everyone thinks i'm eileen. i'll start with the office room."
         e "Where should I look first?"
     
@@ -180,8 +181,8 @@ label start:
             jump computer
     
     label drawers:
-            show eileen1_unsure at right:
-                zoom 0.3
+        show eileen1_unsure at right:
+            zoom 0.3
         e "Old letters, papers, nothing that relates to me...or Eileen. Wait... didn't Joelle mention a drivers' license? Let me see if I can find that..."
         e "Here it is! Eileen Callaghan... she has the same birthday and face as me - which would explain why everyone thinks I'm Eileen! Let me see if I can look into the DMV records to see when the processing for this happened. It might give me a better idea on who Eileen really is."
         show joelle_smile at left:
@@ -192,10 +193,10 @@ label start:
         j "Eileen? I'm back! We were halfway to the mansion when I realized I forgot my phone! Can you believe it?"
         e "Joelle! Hi-"
         show eileen1_shocked: 
-            zoom 0.3;
+            zoom 0.3
         j "What are you doing in here...? I thought you'd be resting because of your headache."
-            hide eileen1_shocked;
-            show eileen1_unsure at right:
+        hide eileen1_shocked
+        show eileen1_unsure at right:
                 zoom 0.3
         e "I, uh, wanted to see if I could find some medicine! But I'm all better now so I guess I don't need any!"
         j "Oh, okay, great! Let's head to the banquet together, then, everyone's probably waiting for us!"
@@ -215,6 +216,7 @@ label start:
             zoom 0.3
         l "Well, we're here."
         e "Yeah..."
+        hide lorelai_smile1
         show joelle_smile at left:
             zoom 0.3
         j "Wait Eileen, I don't know if Lorelai told you yet, but everyone's gonna be here today. And by everyone, I mean that includes Uncle Roland, who as we know has always been after Great Aunt Bellona's wealth. Try to stay away from him in case he tries to trick you into giving him your share of inheritance or something."
@@ -327,6 +329,10 @@ label start:
             jump explain
 
     label explain:
+        show eileen1_shocked at right: 
+            zoom 0.3
+        show roland_yell at left:
+            zoom 0.3
         e "I'm telling the truth. I genuinely don't know why everyone thinks I'm Eileen. Whenever I try to explain, people think I'm joking. But I'm not."
         r "Excuses. Regardless of what happened, we cannot allow you to remain here. Leave or we'll call the police."
         "You leave without the fortune or figuring out how you woke up as Eileen. The end."
@@ -341,6 +347,10 @@ label start:
         jump greet
   
     label greet:
+        show eileen1_unsure at right: 
+            zoom 0.3
+        show roland at left:
+            zoom 0.3
         e "Um, welcome to the banquet, everyone."
         r "Is that you, Eileen?"
         e "Oh, uh... yup, it's me!"
@@ -359,11 +369,19 @@ label start:
             jump excuse 
 
     label excuse:
+        show eileen1_unsure at right: 
+            zoom 0.3
+        show roland at left:
+            zoom 0.3
         e "Uhh... Of course I am, Uncle Roland! Ha, ha! Who else could I be? Um, I think it's time for the will reading, we should really get going."
         r "Hmmm... alright."
         jump study 
         
     label tellR:
+        show eileen1_unsure at right: 
+            zoom 0.3
+        show roland at left:
+            zoom 0.3
         e "I'm...not Eileen. My name's Evelyn Kensington."
         r "Huh. Thought you couldn't be Eileen. So... are you here for Bellona's fortune, or...?"
         e "Yeah I- kinda wanted to see if Eileen would inherit anything from her..."
@@ -378,18 +396,32 @@ label start:
             jump noTrustR
 
     label noTrustR:
+        show eileen1_unsure at right: 
+            zoom 0.3
+        show roland at left:
+            zoom 0.3
         e "I...don't think I'd be okay doing that..."
         r "Hmph. I'd suggest reconsidering that...like I said, you're not getting any part of the fortune without my help."
         e "No, really, I think I'm good. I don't even know how to feel about taking Eileen's inheritance."
+        hide roland 
+        show roland_yell at left:
+            zoom 0.3
         r "Alright, suit yourself. EVERYONE! I'D LIKE TO HAVE YOUR ATTENTION, PLEASE."
         m "Roland? What happened?"
         r "This girl here isn't Eileen. She's someone else, pretending to be Eileen, here to steal our beloved aunt's possessions."
+        hide eileen1_unsure
+        show eileen1_shocked at right:
+            zoom 0.3
         e "Roland...? I-"
         r "She's decieved us and tried to ruin our beloved aunt! Seize her!"
         jump run 
         return 
 
     label trustR:
+        show eileen1_unsure at right: 
+            zoom 0.3
+        show roland at left:
+            zoom 0.3
         e "Okay... let's do it."
         r "Wonderful. Let's go to the will reading now."
         jump reading

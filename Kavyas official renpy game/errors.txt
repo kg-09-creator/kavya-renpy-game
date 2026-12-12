@@ -1,0 +1,26 @@
+﻿I'm sorry, but errors were detected in your script. Please correct the
+errors listed below, and try again.
+
+
+File "game/script.rpy", line 106: show statement expects a non-empty block.
+    show eileen1_shocked at right:
+                                  ^
+
+File "game/script.rpy", line 107: expected statement.
+    zoom 0.3
+          ^
+
+File "game/script.rpy", line 172: expected 'comma or end of line' not found.
+    zoom 0.3;
+            ^
+
+File "game/script.rpy", line 195: expected 'comma or end of line' not found.
+    zoom 0.3;
+            ^
+
+File "game/script.rpy", line 197: Line is indented, but the preceding say statement statement does not expect a block. Please check this line's indentation. You may have forgotten a colon (:).
+    hide eileen1_shocked;
+    ^
+
+Ren'Py Version: Ren'Py 8.5.3.26051504
+Fri Dec 11 18:59:14 2026
