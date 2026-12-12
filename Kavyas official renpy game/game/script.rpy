@@ -23,11 +23,13 @@ label start:
 
     label wake: 
         scene bg room with dissolve
-        show eileen1_confused
+        show eileen1_unsure:
+            zoom 0.3
 
         e "Wha..? Wh-Where am I...?"
 
-    show eileen1_confused
+    show eileen1_unsure:
+        zoom 0.3
     
     e "Huh...?"
     # This shows a character sprite. A placeholder is used, but you can
@@ -37,21 +39,32 @@ label start:
 
     e "Where am I? I've never seen this place before..."
 
-    show bg bedroom door open
-    show lorelai_smile
+    
+    show eileen1_unsure at right:
+        zoom 0.3
+
+    show lorelai_smile1 at left: 
+        zoom 0.3
     l "Eileen! You're finally awake!"
 
-    show eileen concerned 
+    show eileen1_shocked at right:
+        zoom 0.3
     e "What..? My name's not Eileen, it's-"
 
-    show lorelai lighthearted
+    
+    show lorelai_smile1 at left: 
+        zoom 0.3
     l "Oh Eileen, stop joking around so early in the morning! Come downstairs, everyone's waiting for you! It's the big day, remember? Aren't you excited?"
 
     # These display lines of dialogue.
 
-    show eileen thinking
+    
 
     e "Should I stay here or play along as Eileen and go downstairs...? I don't know what's going to happen..."
+    
+    hide eileen1_shocked
+    show eileen1_unsure at right:
+        zoom 0.3
 
     menu: 
         "Go downstairs.":
@@ -62,23 +75,37 @@ label start:
 
     label stay:
 
-        show eileen uncertain
+        show eileen1_unsure at right:
+            zoom 0.3
+
         e "Ummm, I think I'll stay here, thanks."
+        show eileen1_unsure at right:
+            zoom 0.3
+
         l "Why? Are you feeling okay?"
         e "Yeah, I'm feeling fine. I just don't want to come downstairs right now. You guys carry on, no need to worry about me! Heh heh..."
-        show lorelai lighthearted
+        
+        show lorelai_smile1 at left:
+            zoom 0.3
+
         l "Nonsense, it's such an important day! Don't you remember? You're coming downstairs whether you like it or not."
         e "There's no need for that-"
-        show lorelai pulling eileen out of bed 
+
+        show lorelai_smile1 at left:
+            zoom 0.3
         l "Come on now-"
+
         show eileen wrist tattoo
         l "Oh Eileen, did you get a tattoo?"
         e "No... wait what? I've never seen this before in my life-"
         l "Well... I'm sure you have, it couldn't have shown up out of nowhere... it's probably just early-morning sleepiness making you forget. Now come downstairs!"
         
         scene bg downstairs with dissolve
-        show eileen uncertain
-        show joelle happy
+        show eileen1_unsure at right:
+            zoom 0.3
+
+        show joelle_smile at left:
+            zoom 0.3
         j "Hi Eileen! You ready for today?"
         e "Uhh...hi. Sure I am- but remind me again, what's today...?"
         l "Don't you remember?"
