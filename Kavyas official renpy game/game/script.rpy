@@ -169,6 +169,7 @@ label start:
         e "I'm fine, just a bad headache. I didn't sleep well tonight. You guys go ahead and let me know what happens. I might come later if I feel better."
         j "Okay... we'll let everyone know why you weren't able to come. We'll check in with you later. Rest well."
         hide joelle_smile
+        hide lorelai_smile
         show eileen1_unsure:
             zoom 0.3
         e "now that they're gone, i'll try to look around and see if i can find any clues as to how i got here and why everyone thinks i'm eileen. i'll start with the office room."
@@ -233,14 +234,28 @@ label start:
         show eileen1_unsure at right:
             zoom 0.3
         e "Uhhh... I guess I just didn't pay as much attention earlier! It really has been the same since then..."
+        hide lorelai_smile
+        show halloway_smile at left:
+            zoom 0.3
         m "Eileen, Joelle, and Lorelai, welcome."
+        show lorelai_smile at left:
+            zoom 0.3
         l "Mrs. Halloway! It's good to see you."
+        hide lorelai_smile
+        show eileen1_unsure at right:
+            zoom 0.3
         m "It's good to see you too, my dears. I'm glad you're here, Roland just arrived a few minutes ago, and he keeps glancing around unsettlingly... Anyway, I need your help. Joelle, please check in with the caterers to make sure they'll be here on time. Lorelai, please check on the guest list with Mr. Primrose. And Eileen, please come with me."
         e "Okay..."
         scene staircase 
+        show eileen1_unsure at right:
+            zoom 0.3
+        show lorelai_smile at left:
+            zoom 0.3
         m "So, Eileen, how have you been lately?"
         e "Good, Mrs..."
         show Halloway glance
+        show halloway_unsure at left:
+            zoom 0.3
         m "It's Mrs. Halloway. It's not like you to forget my name, dear, after I raised you all these years. Is everything alright?"
         e "Yes, everything's fine, ma'am..."
         m "Okay, just making sure. To prepare for tonight's banquet, I thought we'd decorate the place with flowers in memory of Lady Bellona. Since you were her favorite niece, I thought you could tell me what her favorite flowers were."
@@ -257,6 +272,10 @@ label start:
             jump greet
 
     label study:
+        show eileen1_unsure at right:
+            zoom 0.3
+        show halloway_unsure at left:
+            zoom 0.3
         e "I'll come with you to the study."
         m "Very well then. Let's go."
         e "Okay."
@@ -265,6 +284,8 @@ label start:
         m "Good to hear that school's going well... have you seen Hazel in a while?"
         e "Uhhh... no. I haven't seen Hazel in a while..."
         m "You're not really Eileen, are you, dear..."
+        show eileen1_shocked at right:
+            zoom 0.3
         e "Wh-what? I am Eileen! Mrs. Calloway, you've known me for so long..."
         m "It's Halloway...and I could tell something was off from the moment you walked in, amazed at the mansion as if you'd walked through those double doors for the first time in your life."
         m "And Hazel's the name of my sister, you- rather, Eileen, has never met her before. And school couldn't be going well, or, going at all, because you're on summer break from college."
@@ -280,13 +301,18 @@ label start:
 
 
     label run:
-        e "I-"
-        show eileen run
+        e "I- bye."
+        show halloway_shocked at left:
+            zoom 0.3
         m "Where are you going? Get back here or I'm calling the police!"
         "You were arrested for impersonating Eileen and attempting to steal the Callaghan fortune. The end."
         return
 
     label convince:
+        show eileen1_unsure at right:
+            zoom 0.3
+        show halloway_unsure at left:
+            zoom 0.3
         e "I- what do you mean, Mrs. Halloway? I am Eileen! Who else could I be?"
         m "I don't know, dear, but you definitely don't seem like Eileen to me."
         e "I really am Eileen, I- I've just been kind of distracted lately... And I do have a friend named Hazel... we go to college together-"
@@ -296,12 +322,16 @@ label start:
         jump reading
 
     label reading:
-        w "We'll now be commencing the will reading of Lady Bellona Callaghan now that everyone has arrived."
-        w "First off, her porcelain collection from the 1300s... Ms. Callaghan leaves those to her housekeeper, Aurora Halloway."
-        w "Her antique furniture and portraits, to Lorelai Callaghan. Her countryside manor, to Joelle Callaghan."
-        w "Her cars and other vehicles to Maddy Callaghan. Her bank assets and twelve properties, excluding her mansion, are to be divided between her children as well as her niece and nephew, being Lola, Ivy, Roland, Billie, and Joel Callaghan, in this order."
+        show halloway_smile at left:
+            zoom 0.3
+        m "We'll now be commencing the will reading of Lady Bellona Callaghan now that everyone has arrived."
+        m "First off, her porcelain collection from the 1300s... Ms. Callaghan leaves those to her housekeeper, Aurora Halloway."
+        m "Her antique furniture and portraits, to Lorelai Callaghan. Her countryside manor, to Joelle Callaghan."
+        m "Her cars and other vehicles to Maddy Callaghan. Her bank assets and twelve properties, excluding her mansion, are to be divided between her children as well as her niece and nephew, being Lola, Ivy, Roland, Billie, and Joel Callaghan, in this order."
+        show roland at right:
+            zoom 0.3
         r "Hmph." 
-        w "And finally, her mansion and everything else in it. Ms. Callaghan leaves those to her beloved niece, Eileen Callaghan..."
+        m "And finally, her mansion and everything else in it. Ms. Callaghan leaves those to her beloved niece, Eileen Callaghan..."
 
     menu: 
         "Tell them who you are. Last chance.":
@@ -313,13 +343,21 @@ label start:
         "You're now super rich. They'll never have to know. The end."
 
     label truth: 
+        show eileen1_unsure at right:
+            zoom 0.3
         e "I'm not Eileen Callaghan."
-        j "Wait what?"
-        l "Huh?"
+        show halloway_shocked at left:
+            zoom 0.3
         m "What-"
-        l "What do you mean? Who are you then?"
+        m "What do you mean? Who are you then?"
         e "I'm...Evelyn Kensington. I don't know why everyone thinks I'm Eileen or why I'm here. I just thought I should tell you all before anything happened."
+        hide halloway_shocked
+        show roland at left:
+            zoom 0.3
         r "Call the POLICE! SHE TRIED TO STEAL THE CALLAGHAN FORTUNE!"
+        hide eileen1_unsure
+        show eileen1_shocked at right:
+            zoom 0.3
         e "No- I didn't- I-"
     
     menu: 
@@ -339,6 +377,10 @@ label start:
         return 
 
     label tellM:
+        show eileen1_unsure at right:
+            zoom 0.3
+        show halloway_unsure at left:
+            zoom 0.3
         e "I'm...Evelyn Kensington. I have no idea how or why everyone thinks I'm Eileen and why I was brought here, but...I agreed to come because I thought...maybe Eileen would inherit part of the fortune from Bellona."
         m "Ah. That explains it. Well, Evelyn, I'm glad you told me the truth, but, obviously, you cannot receive the fortune Bellona would have wanted Eileen to inherit. I must ask, though, that you continue to act as Eileen for the remainder of the banquet so that...people like Roland- don't seek to usurp all that's left of her possessions."
         e "I understand, ma'am."
