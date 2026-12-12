@@ -61,7 +61,7 @@ label start:
     
 
     e "Should I stay here or play along as Eileen and go downstairs...? I don't know what's going to happen..."
-    
+
     hide eileen1_shocked
     show eileen1_unsure at right:
         zoom 0.3
@@ -82,6 +82,9 @@ label start:
         show eileen1_unsure at right:
             zoom 0.3
 
+        show lorelai_smile1 at right:
+            zoom 0.3
+
         l "Why? Are you feeling okay?"
         e "Yeah, I'm feeling fine. I just don't want to come downstairs right now. You guys carry on, no need to worry about me! Heh heh..."
         
@@ -95,8 +98,13 @@ label start:
             zoom 0.3
         l "Come on now-"
 
-        show eileen wrist tattoo
+        show lorelai_smile1 at left:
+            zoom 0.3
         l "Oh Eileen, did you get a tattoo?"
+
+        hide eileen1_unsure
+        show eileen1_shocked at right:
+        zoom 0.3
         e "No... wait what? I've never seen this before in my life-"
         l "Well... I'm sure you have, it couldn't have shown up out of nowhere... it's probably just early-morning sleepiness making you forget. Now come downstairs!"
         
@@ -108,6 +116,9 @@ label start:
             zoom 0.3
         j "Hi Eileen! You ready for today?"
         e "Uhh...hi. Sure I am- but remind me again, what's today...?"
+        hide joelle_smile
+        show lorelai_smile1 at left:
+            zoom 0.3
         l "Don't you remember?"
         e "I- no..."
         jump event 
@@ -115,11 +126,12 @@ label start:
     label downstairs: 
 
             scene bg downstairs with dissolve
-            show eileen uncertain
-            show joelle excited
+            show eileen1_unsure at right:
+                zoom 0.3
+            show joelle_smile at left:
+                zoom 0.3
 
             j "Eileen! There she is!"
-            show joelle and eileen hug awkward
             e "Umm... hi- Joelle."
             j "You ready for today? How do you feel?"
             e "Great... if only I knew why this is such a big day for me..."
@@ -129,6 +141,10 @@ label start:
             jump event 
 
     label event:
+        show eileen1_unsure at right:
+                zoom 0.3
+            show joelle_smile at left:
+                zoom 0.3
             j "Today's the day Great Aunt Bellona's will is to be read. We have to host the memorial banquet tonight at her mansion - and we need to leave in an hour to oversee the preparations."
             e "Right... Great Aunt Bellona. And the banquet today - how could I forget?"
             j "Yup. The big day where we see who she left her fortune to."
@@ -143,13 +159,18 @@ label start:
             jump investigate
     
     label investigate: 
+        show eileen1_unsure at right:
+                zoom 0.3
+        show joelle_smile at left:
+                zoom 0.3
         e "Actually, I think I'm gonna stay here today. I'm not feeling that great."
-        l "What happened? Are you okay?"
+        j "What happened? Are you okay?"
         e "I'm fine, just a bad headache. I didn't sleep well tonight. You guys go ahead and let me know what happens. I might come later if I feel better."
         j "Okay... we'll let everyone know why you weren't able to come. We'll check in with you later. Rest well."
-        show lj leaving for banquet
+        hide joelle_smile
+        show eileen1_unsure:
+            zoom 0.3;
         e "now that they're gone, i'll try to look around and see if i can find any clues as to how i got here and why everyone thinks i'm eileen. i'll start with the office room."
-        scene office
         e "Where should I look first?"
     
     menu: 
@@ -159,11 +180,23 @@ label start:
             jump computer
     
     label drawers:
+            show eileen1_unsure at right:
+                zoom 0.3
         e "Old letters, papers, nothing that relates to me...or Eileen. Wait... didn't Joelle mention a drivers' license? Let me see if I can find that..."
         e "Here it is! Eileen Callaghan... she has the same birthday and face as me - which would explain why everyone thinks I'm Eileen! Let me see if I can look into the DMV records to see when the processing for this happened. It might give me a better idea on who Eileen really is."
+        show joelle_smile at left:
+            zoom 0.3
+        jump joelle_return
+
+    label joelle_return:
         j "Eileen? I'm back! We were halfway to the mansion when I realized I forgot my phone! Can you believe it?"
         e "Joelle! Hi-"
+        show eileen1_shocked: 
+            zoom 0.3;
         j "What are you doing in here...? I thought you'd be resting because of your headache."
+            hide eileen1_shocked;
+            show eileen1_unsure at right:
+                zoom 0.3
         e "I, uh, wanted to see if I could find some medicine! But I'm all better now so I guess I don't need any!"
         j "Oh, okay, great! Let's head to the banquet together, then, everyone's probably waiting for us!"
         jump banquet
@@ -171,24 +204,32 @@ label start:
     label computer:
         e "Let me try to search up the meaning of this tattoo. Maybe it means something..."
         e "Huh. It's... connected to the FBI?? Am I - or Eileen - a spy or something?"
-        j "Eileen? I'm back! We were halfway to the mansion when I realized I forgot my phone! Can you believe it?"
-        e "Joelle! Hi-"
-        j "What are you doing in here...? I thought you'd be resting because of your headache."
-        e "I, uh, wanted to see if I could find some medicine! But I'm all better now so I guess I don't need any!"
-        j "Oh, okay, great! Let's head to the banquet together, then, everyone's probably waiting for us!"
-        jump banquet
+        jump joelle_return
 
 
     label banquet:
         scene mansion 
+        show lorelai_smile1 at left:
+            zoom 0.3
+        show eileen1_unsure at right:
+            zoom 0.3
         l "Well, we're here."
         e "Yeah..."
+        show joelle_smile at left:
+            zoom 0.3
         j "Wait Eileen, I don't know if Lorelai told you yet, but everyone's gonna be here today. And by everyone, I mean that includes Uncle Roland, who as we know has always been after Great Aunt Bellona's wealth. Try to stay away from him in case he tries to trick you into giving him your share of inheritance or something."
         e "Right... Lorelai did...*"
         l "No, I didn't get the chance to tell you yet, but yeah, keep an eye out for him. Alright, I think we should go inside now."
         scene inside of mansion
+        show eileen1_shocked at right:
+            zoom 0.3
         e "Woahh, it's huge! And it's so beautiful!"
+        show lorelai_smile1 at left:
+            zoom 0.3
         l "It really is. But it's been the same since before we were born, it's interesting that you're just noticing it now..."
+        hide eileen1_shocked
+        show eileen1_unsure at right:
+            zoom 0.3
         e "Uhhh... I guess I just didn't pay as much attention earlier! It really has been the same since then..."
         m "Eileen, Joelle, and Lorelai, welcome."
         l "Mrs. Halloway! It's good to see you."
